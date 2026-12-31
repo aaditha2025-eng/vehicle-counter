@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vehicle Counter Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Chart.js for live analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="setup-container" class="glass-panel fade-in">
+        <h1>Vehicle Counter Setup</h1>
+        <form id="setup-form">
+            <div class="form-group">
+                <label for="total-slots">Total Parking Slots</label>
+                <input type="number" id="total-slots" required min="1" value="100">
+            </div>
+            <div class="form-group">
+                <label for="video-upload">Upload Video Footage</label>
+                <input type="file" id="video-upload" accept="video/mp4,video/x-m4v,video/*" required>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="glow-button" style="flex: 1;">Upload & Launch</button>
+                <button type="button" id="webcam-btn" class="glow-button" style="flex: 1; background: var(--panel-border); color: var(--text-main);">Use Live Webcam</button>
+            </div>
+        </form>
+        <div id="upload-status" class="hidden">Initializing AI model...</div>
+    </div>
+
+    <div id="dashboard-container" class="hidden">
+        <header class="fade-in">
+            <h2>Live AI Processing</h2>
+            <div class="status-indicator">
+                <span class="dot pulse"></span> Streaming
+            </div>
+        </header>
+        
+        <div class="dashboard-grid">
+            <!-- Video Section -->
+            <div class="video-section glass-panel fade-in delay-1">
+                <img id="video-stream" src="" alt="Live Video Feed">
+            </div>
+            
+            <!-- Stats Sidebar -->
+            <div class="stats-sidebar fade-in delay-2">
+                <!-- Circular Progress Card -->
+                <div class="stat-card glass-panel primary text-center">
+                    <h3>Lot Capacity</h3>
+                    <div class="progress-container">
+                        <svg class="progress-ring" width="140" height="140">
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="12" fill="transparent" r="60" cx="70" cy="70"/>
+                            <circle id="progress-circle" class="progress-ring__circle" stroke="var(--green)" stroke-width="12" fill="transparent" r="60" cx="70" cy="70"/>
+                        </svg>
+                        <div class="progress-text" id="occupancy-percentage">0%</div>
+                    </div>
+                    <div class="stat-sub"><span id="available-slots" class="text-green font-bold">--</span> slots available out of <span id="total-slots-display">--</span></div>
+                </div>
+                
+                <!-- Grid for smaller stats -->
+                <div class="small-stats-grid">
+                    <div class="stat-card glass-panel">
+                        <h3>Occupancy</h3>
+                        <div id="current-occupancy" class="stat-value">--</div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <h3>Entries</h3>
+                        <div id="total-entries" class="stat-value text-accent">--</div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <h3>Exits</h3>
+                        <div id="total-exits" class="stat-value text-red">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Chart -->
+            <div class="chart-section glass-panel fade-in delay-3">
+                <h3>Traffic Over Time (Occupancy)</h3>
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="log-section glass-panel fade-in delay-4">
+                <h3>Live Activity Feed</h3>
+                <div id="activity-log" class="activity-log-container">
+                    <!-- Dynamic logs will be injected here -->
+                    <div class="log-item system">
+                        <div class="log-time">System</div>
+                        <div class="log-msg">AI Pipeline Initialized</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

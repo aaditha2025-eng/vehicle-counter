@@ -1,0 +1,102 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+credentials*.json
+*secret*.json
+serviceAccount*.json
+
+# Databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Spreadsheets & form exports
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.csv
+*.tsv
+*.ods
+
+# Node & build folders
+node_modules/
+dist/
+build/
+out/
+.next/
+target/
+coverage/
+
+# Python virtual environments & caches
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datasets, videos, outputs & training runs
+dataset/
+datasets/
+data/
+videos/
+raw_clips/
+trimmed_clips/
+outputs/
+runs/
+portfolio-media/
+*.tif
+*.tiff
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Model weights & checkpoints
+models/
+weights/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.onnx.json
+*.safetensors
+*.ckpt
+*.h5
+*.tflite
+*.pb
+*.gguf
+*.pkl
+*.pickle
+*.joblib
+*.bin
+
+# Logs & OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db
